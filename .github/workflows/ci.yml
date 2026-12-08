@@ -59,6 +59,7 @@ jobs:
           restore-keys: |
             deps-${{ runner.os }}-${{ matrix.otp_version }}-${{ matrix.elixir_version }}
 
+      - run: mix local.hex --force
       - run: mix deps.get
 
       - run: mix deps.unlock --check-unused
@@ -95,6 +96,7 @@ jobs:
           restore-keys: |
             deps-${{ runner.os }}-${{ steps.beam.outputs.otp-version }}-${{ steps.beam.outputs.elixir-version }}
 
+      - run: mix local.hex --force
       - run: mix deps.get
 
       - name: Restore PLT cache
@@ -149,6 +151,7 @@ jobs:
           restore-keys: |
             deps-${{ runner.os }}-${{ steps.beam.outputs.otp-version }}-${{ steps.beam.outputs.elixir-version }}
 
+      - run: mix local.hex --force
       - run: mix deps.get
 
       - run: mix format --check-formatted
@@ -163,6 +166,7 @@ jobs:
         with:
           elixir-version: "1.20.5"
           otp-version: "29.1.2"
+      - run: mix local.hex --force
       - run: mix deps.get
       - run: mix deps.audit
       - run: mix hex.audit

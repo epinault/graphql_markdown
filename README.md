@@ -241,6 +241,24 @@ Documentation is [available on Hexdocs](https://hexdocs.pm/graphql_markdown/)
 4. Push to the branch (`git push origin my-new-feature`)
 5. Create new Pull Request
 
+### Dependency cooldown
+
+As a supply-chain safeguard, `mix.exs` sets a Hex `cooldown` of 7 days: when
+resolving dependencies (`mix deps.get` without a lock entry, `mix deps.update`),
+Hex ignores releases published less than 7 days ago. Installs from the existing
+`mix.lock` are not affected, and the cooldown is lifted automatically for a
+package whose locked release has a security advisory. This requires Hex >= 2.6.0
+(`mix local.hex`); older Hex versions silently ignore it. It only applies to this
+repository's own development and CI, not to projects that depend on
+GraphqlMarkdown.
+
+To pull in a fresh release urgently (for example a security fix), override it
+for a single command:
+
+```shell
+HEX_COOLDOWN=0d mix deps.update <pkg>
+```
+
 ## Author
 
 Emmanuel Pinault (@epinault)

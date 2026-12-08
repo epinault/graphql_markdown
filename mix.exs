@@ -18,6 +18,7 @@ defmodule GraphqlMarkdown.MixProject do
       elixirc_paths: elixirc_paths(Mix.env()),
       docs: docs(),
       package: package(),
+      hex: hex(),
       test_coverage: [summary: [threshold: 85]],
       aliases: aliases(),
       dialyzer: [
@@ -80,6 +81,12 @@ defmodule GraphqlMarkdown.MixProject do
       source_ref: "v#{@version}",
       homepage_url: @project_url
     ]
+  end
+
+  # Supply-chain hardening: ignore Hex releases younger than 7 days when
+  # resolving dependencies. Needs Hex >= 2.6.0. See README "Contributing".
+  defp hex do
+    [cooldown: "7d"]
   end
 
   defp package do
